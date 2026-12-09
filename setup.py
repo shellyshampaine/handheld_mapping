@@ -2,7 +2,7 @@ import os
 from glob import glob
 from setuptools import find_packages, setup
 
-package_name = 'handheld_mapping'
+package_name = 'navigation'
 
 setup(
     name=package_name,
@@ -20,5 +20,7 @@ setup(
     maintainer_email='you@example.com',
     description='Handheld lidar mapping with Cartographer',
     license='Apache-2.0',
-    entry_points={'console_scripts': []},
+    entry_points={'console_scripts': [
+        'odom_to_tf = navigation.odom_to_tf:main',
+    ]},
 )

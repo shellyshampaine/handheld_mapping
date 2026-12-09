@@ -1,6 +1,6 @@
 # Mapping using Lidar
 
-This package is suposed to be used with Navigation ROS2 package, as well as the rf2o_laser_odometry and cartographer. We are using the Lidar from Slamtec RPLidar C1, so we use the sllidar_ros2 package
+This package is supposed to be used with the Navigation2 package and Cartographer. Odometry comes from the robot (`/group_4/odom`); the `odom_to_tf` node turns it into the `odom -> base_link` transform on the Jetson's own TF topic (`/group_4/tf_local`). We are using the Lidar from Slamtec RPLidar C1, so we use the sllidar_ros2 package
 
 ```bash
  apt-get install ros-humble-navigation2 \
@@ -28,5 +28,5 @@ colcon build --symlink-install
 
 Launch:
 ```bash
-ros2 launch handheld_mapping mapping.launch.py
+ros2 launch navigation mapping.launch.py
 ```

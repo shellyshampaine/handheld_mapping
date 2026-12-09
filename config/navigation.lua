@@ -1,6 +1,6 @@
 -- Cartographer 2D config for handheld mapping with an RPLidar C1
--- No wheel odometry, no IMU: Cartographer tracks pose from scan matching alone
--- and publishes odom -> base_link itself.
+-- Uses the robot's wheel odometry (no IMU). odom -> base_link is published by
+-- navigation/odom_to_tf from /group_4/odom; Cartographer publishes map -> odom.
 
 include "map_builder.lua"
 include "trajectory_builder.lua"
@@ -10,12 +10,12 @@ options = {
   trajectory_builder = TRAJECTORY_BUILDER,
   map_frame = "map",
   tracking_frame = "base_link",
-  published_frame = "odom",             -- rf2o owns odom -> base_link; Cartographer publishes map -> odom
+  published_frame = "odom",             -- odom_to_tf owns odom -> base_link; Cartographer publishes map -> odom
   odom_frame = "odom",
   provide_odom_frame = false,           -- must be false, or two nodes publish odom -> base_link
   publish_frame_projected_to_2d = true,
   use_pose_extrapolator = true,         -- required key in Humble's cartographer_ros
-  use_odometry = true,                  -- use rf2o's /odom as a motion hint for scan matching
+  use_odometry = true,                  -- use the robot's odometry as a motion hint for scan matching
   use_nav_sat = false,                  -- no GPS
   use_landmarks = false,
   num_laser_scans = 1,                  -- subscribes to /scan
