@@ -30,3 +30,11 @@ Launch:
 ```bash
 ros2 launch navigation mapping.launch.py
 ```
+> [!IMPORTANT]
+> Is Lidar properly plugged in?
+
+For visualization on a machine in the network (your own laptop):
+
+```bash
+rviz2 --ros-args -r /tf:=/group_4/tf_local -r /tf_static:=/group_4/tf_local_static
+```
